@@ -1,0 +1,20 @@
+{
+  "label": "qlora-qwen25-7b",
+  "model": "fin-qwen25-7b-qlora",
+  "mode": "ON_PREM",
+  "sql_cases": 20,
+  "sql_valid_syntax_pass1": 0.95,
+  "sql_ex_pass1": 0.65,
+  "sql_ex_pass3": 0.7,
+  "sql_repaired_recoveries": 1,
+  "router_cases": 26,
+  "router_strict_json_rate": 1.0,
+  "router_accuracy": 0.9615,
+  "compliance_reject_recall": 0.8333,
+  "ttft_p50_ms": 60.04,
+  "tpot_p50_ms": 16.82,
+  "latency_p50_ms": 1364.71,
+  "latency_p95_ms": 1825.07,
+  "gpu_vram_used_mb": 21502,
+  "estimated_cost_cny": 0.0
+}

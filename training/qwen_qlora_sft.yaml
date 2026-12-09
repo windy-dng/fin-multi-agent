@@ -1,0 +1,49 @@
+# LLaMA-Factory QLoRA SFT Config — Qwen2.5-7B-Instruct (Single 24GB GPU: RTX 4090 / A10 / L20)
+# Usage: llamafactory-cli train training/qwen_qlora_sft.yaml
+
+### Model & 4-bit NF4 Quantization
+model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+quantization_bit: 4
+quantization_method: bitsandbytes
+double_quantization: true
+trust_remote_code: true
+
+### Method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all
+
+### Dataset (Entity-Disjoint & Out-of-Time Verified)
+dataset_dir: training/data
+dataset: fin_sft_train
+eval_dataset: fin_sft_val
+template: qwen
+cutoff_len: 4096
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+### Training Hyperparameters (Peak VRAM ~14-17GB on 24G GPU)
+output_dir: outputs/qwen25-7b-fin-qlora
+logging_steps: 10
+save_steps: 50
+eval_steps: 50
+eval_strategy: steps
+load_best_model_at_end: true
+plot_loss: true
+overwrite_output_dir: true
+
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+per_device_eval_batch_size: 2
+learning_rate: 1.5e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+gradient_checkpointing: true
+optim: paged_adamw_8bit
+ddp_timeout: 180000000

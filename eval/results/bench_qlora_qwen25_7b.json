@@ -1,0 +1,13 @@
+{
+  "label": "qlora-qwen25-7b",
+  "model": "fin-qwen25-7b-qlora",
+  "mode": "ON_PREM",
+  "requests": 9,
+  "ttft_p50_ms": 54.18,
+  "tpot_p50_ms": 16.75,
+  "total_p50_ms": 791.85,
+  "total_p95_ms": 1751.74,
+  "output_tokens": 486,
+  "estimated_cost_per_1k_req_cny": 0.0,
+  "gpu_vram_used_mb": 21502
+}

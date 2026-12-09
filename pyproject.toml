@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=72"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fin-multi-agent"
+version = "0.1.0"
+description = "MCP financial evidence tools for corporate credit and investment research"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi", "uvicorn[standard]", "sse-starlette", "pydantic>=2.7",
+    "pydantic-settings>=2.5", "langgraph", "langgraph-checkpoint-postgres",
+    "langchain-core", "langchain-openai", "langchain-mcp-adapters>=0.2,<0.3",
+    "mcp>=1.12,<2", "psycopg[binary,pool]>=3.2", "pgvector", "redis>=5",
+    "sqlglot>=28,<31", "jieba", "langfuse>=2,<3", "httpx", "pyjwt>=2.10", "akshare",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+ml = ["torch", "transformers", "peft", "bitsandbytes", "vllm", "sentence-transformers"]
+
+[tool.setuptools.packages.find]
+include = ["app*", "deploy", "deploy.seed_data"]
+
+[tool.setuptools.package-data]
+deploy = ["docker-compose.yml", "init_db.sql"]
+"deploy.seed_data" = ["market_snapshots.json"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]

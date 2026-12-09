@@ -1,0 +1,20 @@
+{
+  "label": "base-qwen25-7b",
+  "model": "qwen25-7b-base",
+  "mode": "ON_PREM",
+  "sql_cases": 20,
+  "sql_valid_syntax_pass1": 0.65,
+  "sql_ex_pass1": 0.0,
+  "sql_ex_pass3": 0.4,
+  "sql_repaired_recoveries": 8,
+  "router_cases": 26,
+  "router_strict_json_rate": 1.0,
+  "router_accuracy": 1.0,
+  "compliance_reject_recall": 1.0,
+  "ttft_p50_ms": 113.14,
+  "tpot_p50_ms": 16.74,
+  "latency_p50_ms": 1993.78,
+  "latency_p95_ms": 4599.09,
+  "gpu_vram_used_mb": 21502,
+  "estimated_cost_cny": 0.0
+}

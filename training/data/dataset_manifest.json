@@ -1,0 +1,23 @@
+{
+  "total_samples": 261,
+  "train_samples": 235,
+  "val_samples": 26,
+  "train_companies_count": 20,
+  "excluded_blind_companies_count": 10,
+  "entity_overlap_count": 0,
+  "max_report_year": 2024,
+  "sql_execution_verified": true,
+  "category_counts": {
+    "text2sql_comprehensive": 20,
+    "text2sql_single": 60,
+    "router_fast": 20,
+    "general_retention": 30,
+    "text2sql_liquidity": 60,
+    "text2sql_credit": 20,
+    "text2sql_scope_trap": 5,
+    "router_complex": 20,
+    "sql_self_repair": 20,
+    "router_compliance_reject": 6
+  },
+  "general_retention_ratio": 0.1149
+}

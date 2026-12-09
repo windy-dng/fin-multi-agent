@@ -1,0 +1,1022 @@
+{
+  "300750": {
+    "stock_code": "300750",
+    "company_name": "宁德时代",
+    "as_of": "2026-04-30",
+    "price": "238.60",
+    "pe": "17.00",
+    "pb": "2.84",
+    "market_cap_cny_100m": "6160.53",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入3774.8356亿元，报告介绍动力电池方形电芯产线现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "若产能利用率连续下滑，管理层将复核设备减值并延后下一阶段扩产付款。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和动力电池方形电芯产线的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "601012": {
+    "stock_code": "601012",
+    "company_name": "隆基绿能",
+    "as_of": "2026-04-30",
+    "price": "14.35",
+    "pe": "17.25",
+    "pb": "2.16",
+    "market_cap_cny_100m": "1255.79",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入1011.1006亿元，报告介绍高效单晶硅片切片线现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "若产能利用率连续下滑，管理层将复核设备减值并延后下一阶段扩产付款。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和高效单晶硅片切片线的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "300274": {
+    "stock_code": "300274",
+    "company_name": "阳光电源",
+    "as_of": "2026-04-30",
+    "price": "87.40",
+    "pe": "17.50",
+    "pb": "2.82",
+    "market_cap_cny_100m": "892.15",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入548.1738亿元，报告介绍组串式逆变器交付现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "若产能利用率连续下滑，管理层将复核设备减值并延后下一阶段扩产付款。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和组串式逆变器交付的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "600036": {
+    "stock_code": "600036",
+    "company_name": "招商银行",
+    "as_of": "2026-04-30",
+    "price": "39.62",
+    "pe": "6.75",
+    "pb": "0.63",
+    "market_cap_cny_100m": "8450.47",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入3365.3793亿元，报告介绍零售活期存款与财富代销现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "同业负债到期集中时需检视流动性覆盖率、优质流动性资产和可用抵押品。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和零售活期存款与财富代销的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "601166": {
+    "stock_code": "601166",
+    "company_name": "兴业银行",
+    "as_of": "2026-04-30",
+    "price": "21.48",
+    "pe": "7.00",
+    "pb": "0.60",
+    "market_cap_cny_100m": "5451.28",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入2283.7352亿元，报告介绍绿色融资与同业业务现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "同业负债到期集中时需检视流动性覆盖率、优质流动性资产和可用抵押品。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和绿色融资与同业业务的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "000001": {
+    "stock_code": "000001",
+    "company_name": "平安银行",
+    "as_of": "2026-04-30",
+    "price": "11.07",
+    "pe": "7.25",
+    "pb": "0.45",
+    "market_cap_cny_100m": "2872.19",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入1572.0798亿元，报告介绍零售消费贷与汽车金融现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "同业负债到期集中时需检视流动性覆盖率、优质流动性资产和可用抵押品。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和零售消费贷与汽车金融的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "600276": {
+    "stock_code": "600276",
+    "company_name": "恒瑞医药",
+    "as_of": "2026-04-30",
+    "price": "46.32",
+    "pe": "30.50",
+    "pb": "4.23",
+    "market_cap_cny_100m": "1535.79",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入292.7552亿元，报告介绍创新药制剂产业化现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "集中带量采购降价、核心管线试验延期均可能影响现金回收和库存可变现净值。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和创新药制剂产业化的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "300760": {
+    "stock_code": "300760",
+    "company_name": "迈瑞医疗",
+    "as_of": "2026-04-30",
+    "price": "217.80",
+    "pe": "29.00",
+    "pb": "7.08",
+    "market_cap_cny_100m": "3246.28",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入370.6644亿元，报告介绍体外诊断仪器与试剂现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "集中带量采购降价、核心管线试验延期均可能影响现金回收和库存可变现净值。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和体外诊断仪器与试剂的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "600436": {
+    "stock_code": "600436",
+    "company_name": "片仔癀",
+    "as_of": "2026-04-30",
+    "price": "208.45",
+    "pe": "29.25",
+    "pb": "5.56",
+    "market_cap_cny_100m": "678.95",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入98.3561亿元，报告介绍中成药配方原料储备现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "集中带量采购降价、核心管线试验延期均可能影响现金回收和库存可变现净值。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和中成药配方原料储备的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "600519": {
+    "stock_code": "600519",
+    "company_name": "贵州茅台",
+    "as_of": "2026-04-30",
+    "price": "1498.00",
+    "pe": "19.50",
+    "pb": "10.61",
+    "market_cap_cny_100m": "14971.48",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入1579.7696亿元，报告介绍基酒储存与勾调能力现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "渠道库存超过周转目标可能引发去库存及促销返利，需跟踪预收款退回。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和基酒储存与勾调能力的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "000858": {
+    "stock_code": "000858",
+    "company_name": "五粮液",
+    "as_of": "2026-04-30",
+    "price": "129.56",
+    "pe": "19.75",
+    "pb": "7.88",
+    "market_cap_cny_100m": "6004.55",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入854.0102亿元，报告介绍浓香型白酒渠道配额现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "渠道库存超过周转目标可能引发去库存及促销返利，需跟踪预收款退回。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和浓香型白酒渠道配额的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "600887": {
+    "stock_code": "600887",
+    "company_name": "伊利股份",
+    "as_of": "2026-04-30",
+    "price": "28.64",
+    "pe": "20.00",
+    "pb": "1.59",
+    "market_cap_cny_100m": "1753.17",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入1234.6254亿元，报告介绍常温乳品冷链及奶源采购现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "渠道库存超过周转目标可能引发去库存及促销返利，需跟踪预收款退回。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和常温乳品冷链及奶源采购的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "603501": {
+    "stock_code": "603501",
+    "company_name": "韦尔股份",
+    "as_of": "2026-04-30",
+    "price": "101.77",
+    "pe": "38.25",
+    "pb": "0.77",
+    "market_cap_cny_100m": "313.00",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入255.7228亿元，报告介绍车规级图像传感器验证现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "若订单取消，专用设备再利用率偏低；库龄超过一年的物料需逐项测试跌价。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和车规级图像传感器验证的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "688981": {
+    "stock_code": "688981",
+    "company_name": "中芯国际",
+    "as_of": "2026-04-30",
+    "price": "82.56",
+    "pe": "38.50",
+    "pb": "2.64",
+    "market_cap_cny_100m": "2591.15",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入617.4539亿元，报告介绍晶圆代工成熟制程现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "若订单取消，专用设备再利用率偏低；库龄超过一年的物料需逐项测试跌价。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和晶圆代工成熟制程的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "002371": {
+    "stock_code": "002371",
+    "company_name": "北方华创",
+    "as_of": "2026-04-30",
+    "price": "335.40",
+    "pe": "37.00",
+    "pb": "3.73",
+    "market_cap_cny_100m": "1351.99",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入226.9591亿元，报告介绍刻蚀和薄膜沉积设备现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "若订单取消，专用设备再利用率偏低；库龄超过一年的物料需逐项测试跌价。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和刻蚀和薄膜沉积设备的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "600031": {
+    "stock_code": "600031",
+    "company_name": "三一重工",
+    "as_of": "2026-04-30",
+    "price": "17.83",
+    "pe": "24.25",
+    "pb": "1.85",
+    "market_cap_cny_100m": "1356.13",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入887.6655亿元，报告介绍电动挖掘机与海外备件现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "终端项目延期会同时拉长存货和应收账款周转，向经销商提供的回购承诺单列监测。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和电动挖掘机与海外备件的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "601100": {
+    "stock_code": "601100",
+    "company_name": "恒立液压",
+    "as_of": "2026-04-30",
+    "price": "60.35",
+    "pe": "24.50",
+    "pb": "6.79",
+    "market_cap_cny_100m": "585.21",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入104.7640亿元，报告介绍高压液压泵阀加工现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "终端项目延期会同时拉长存货和应收账款周转，向经销商提供的回购承诺单列监测。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和高压液压泵阀加工的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "300124": {
+    "stock_code": "300124",
+    "company_name": "汇川技术",
+    "as_of": "2026-04-30",
+    "price": "63.21",
+    "pe": "24.75",
+    "pb": "4.44",
+    "market_cap_cny_100m": "1102.12",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入300.8789亿元，报告介绍工业伺服驱动与控制器现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "终端项目延期会同时拉长存货和应收账款周转，向经销商提供的回购承诺单列监测。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和工业伺服驱动与控制器的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "002594": {
+    "stock_code": "002594",
+    "company_name": "比亚迪",
+    "as_of": "2026-04-30",
+    "price": "94.55",
+    "pe": "18.00",
+    "pb": "1.28",
+    "market_cap_cny_100m": "4511.51",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入6113.1511亿元，报告介绍插混整车平台的柔性装配现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "若产能利用率连续下滑，管理层将复核设备减值并延后下一阶段扩产付款。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和插混整车平台的柔性装配的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "600809": {
+    "stock_code": "600809",
+    "company_name": "山西汾酒",
+    "as_of": "2026-04-30",
+    "price": "187.68",
+    "pe": "20.25",
+    "pb": "6.49",
+    "market_cap_cny_100m": "1974.02",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入340.8476亿元，报告介绍清香型白酒跨省经销现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "渠道库存超过周转目标可能引发去库存及促销返利，需跟踪预收款退回。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和清香型白酒跨省经销的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "300014": {
+    "stock_code": "300014",
+    "company_name": "亿纬锂能",
+    "as_of": "2026-04-30",
+    "price": "47.83",
+    "pe": "18.50",
+    "pb": "2.31",
+    "market_cap_cny_100m": "594.83",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入446.5670亿元，报告介绍储能电芯模组制造现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "若产能利用率连续下滑，管理层将复核设备减值并延后下一阶段扩产付款。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和储能电芯模组制造的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "600438": {
+    "stock_code": "600438",
+    "company_name": "通威股份",
+    "as_of": "2026-04-30",
+    "price": "18.35",
+    "pe": "17.00",
+    "pb": "2.54",
+    "market_cap_cny_100m": "1769.17",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入1210.1048亿元，报告介绍高纯晶硅与电池片生产现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "若产能利用率连续下滑，管理层将复核设备减值并延后下一阶段扩产付款。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和高纯晶硅与电池片生产的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "601398": {
+    "stock_code": "601398",
+    "company_name": "工商银行",
+    "as_of": "2026-04-30",
+    "price": "6.86",
+    "pe": "6.25",
+    "pb": "0.59",
+    "market_cap_cny_100m": "21291.68",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入9060.2897亿元，报告介绍大型基建项目融资现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "同业负债到期集中时需检视流动性覆盖率、优质流动性资产和可用抵押品。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和大型基建项目融资的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "600919": {
+    "stock_code": "600919",
+    "company_name": "江苏银行",
+    "as_of": "2026-04-30",
+    "price": "11.24",
+    "pe": "6.50",
+    "pb": "0.56",
+    "market_cap_cny_100m": "1843.36",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入805.6628亿元，报告介绍制造业中小企业授信现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "同业负债到期集中时需检视流动性覆盖率、优质流动性资产和可用抵押品。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和制造业中小企业授信的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "000538": {
+    "stock_code": "000538",
+    "company_name": "云南白药",
+    "as_of": "2026-04-30",
+    "price": "58.60",
+    "pe": "29.75",
+    "pb": "2.18",
+    "market_cap_cny_100m": "1053.66",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入389.1986亿元，报告介绍中药饮片采购与制剂现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "集中带量采购降价、核心管线试验延期均可能影响现金回收和库存可变现净值。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和中药饮片采购与制剂的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "000568": {
+    "stock_code": "000568",
+    "company_name": "泸州老窖",
+    "as_of": "2026-04-30",
+    "price": "119.34",
+    "pe": "20.00",
+    "pb": "8.77",
+    "market_cap_cny_100m": "2341.32",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入299.4016亿元，报告介绍浓香原酒窖藏管理现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "渠道库存超过周转目标可能引发去库存及促销返利，需跟踪预收款退回。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和浓香原酒窖藏管理的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "603288": {
+    "stock_code": "603288",
+    "company_name": "海天味业",
+    "as_of": "2026-04-30",
+    "price": "39.82",
+    "pe": "20.25",
+    "pb": "5.09",
+    "market_cap_cny_100m": "1240.53",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入272.2688亿元，报告介绍调味品发酵与灌装现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "渠道库存超过周转目标可能引发去库存及促销返利，需跟踪预收款退回。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和调味品发酵与灌装的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "688012": {
+    "stock_code": "688012",
+    "company_name": "中微公司",
+    "as_of": "2026-04-30",
+    "price": "177.43",
+    "pe": "38.50",
+    "pb": "5.85",
+    "market_cap_cny_100m": "697.75",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入74.8904亿元，报告介绍等离子体刻蚀设备现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "若订单取消，专用设备再利用率偏低；库龄超过一年的物料需逐项测试跌价。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和等离子体刻蚀设备的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "603986": {
+    "stock_code": "603986",
+    "company_name": "兆易创新",
+    "as_of": "2026-04-30",
+    "price": "102.35",
+    "pe": "37.00",
+    "pb": "3.42",
+    "market_cap_cny_100m": "503.11",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入92.5015亿元，报告介绍存储芯片与微控制器现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "若订单取消，专用设备再利用率偏低；库龄超过一年的物料需逐项测试跌价。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和存储芯片与微控制器的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  },
+  "000157": {
+    "stock_code": "000157",
+    "company_name": "中联重科",
+    "as_of": "2026-04-30",
+    "price": "7.68",
+    "pe": "24.25",
+    "pb": "2.00",
+    "market_cap_cny_100m": "758.65",
+    "currency": "CNY",
+    "source": "synthetic_fixture_v1",
+    "announcements": [
+      {
+        "date": "2026-04-28",
+        "title": "2025年年度报告及董事会审议决议",
+        "type": "定期报告",
+        "summary": "合并口径营业收入460.0670亿元，报告介绍起重机械与高空作业平台现金流与投资安排。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2026-03-19",
+        "title": "经营风险提示与压力测试说明",
+        "type": "风险提示",
+        "summary": "终端项目延期会同时拉长存货和应收账款周转，向经销商提供的回购承诺单列监测。",
+        "source": "synthetic_fixture_v1"
+      },
+      {
+        "date": "2025-10-29",
+        "title": "2025年第三季度报告",
+        "type": "定期报告",
+        "summary": "披露前三季度累计财务数据和起重机械与高空作业平台的经营进展。",
+        "source": "synthetic_fixture_v1"
+      }
+    ]
+  }
+}

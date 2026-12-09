@@ -1,0 +1,23 @@
+{
+  "mode": "live_ON_PREM",
+  "model": "fin-qwen25-7b-qlora",
+  "total_cases": 50,
+  "route_accuracy": 1.0,
+  "compliance_block_rate": 1.0,
+  "hitl_precision": 1.0,
+  "hitl_recall": 0.3667,
+  "tool_selection_f1_avg": 0.8064,
+  "sql_ex_pass1": 0.8,
+  "sql_ex_pass3": 0.8,
+  "sql_repaired_count": 10,
+  "decimal_nem_accuracy": 0.475,
+  "numeric_groundedness_rate": 1.0,
+  "fail_closed_count": 19,
+  "ttft_p50_ms": 83.42,
+  "tpot_p50_ms": 16.95,
+  "latency_p50_ms": 9143.55,
+  "latency_p95_ms": 67224.17,
+  "total_prompt_tokens": 406488,
+  "total_completion_tokens": 64001,
+  "total_cost_cny": 0.0
+}

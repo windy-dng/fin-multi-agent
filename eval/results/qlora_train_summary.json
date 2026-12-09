@@ -1,0 +1,14 @@
+{
+  "base_model": "/root/autodl-tmp/models/Qwen2.5-7B-Instruct",
+  "train_samples": 235,
+  "val_samples": 26,
+  "epochs": 4,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "train_loss": 0.082,
+  "eval_loss": 0.0003,
+  "peak_vram_mb": 12745,
+  "elapsed_seconds": 626.4,
+  "adapter_out": "/root/autodl-tmp/outputs/qwen25-7b-fin-qlora",
+  "merged_out": "/root/autodl-tmp/outputs/qwen25-7b-fin-merged"
+}

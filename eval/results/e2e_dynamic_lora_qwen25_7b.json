@@ -1,0 +1,23 @@
+{
+  "mode": "live_ON_PREM",
+  "model": "qwen25-7b-base + lora:fin-sql-lora",
+  "total_cases": 50,
+  "route_accuracy": 1.0,
+  "compliance_block_rate": 1.0,
+  "hitl_precision": 1.0,
+  "hitl_recall": 0.7,
+  "tool_selection_f1_avg": 0.7993,
+  "sql_ex_pass1": 0.8,
+  "sql_ex_pass3": 0.8,
+  "sql_repaired_count": 1,
+  "decimal_nem_accuracy": 0.225,
+  "numeric_groundedness_rate": 1.0,
+  "fail_closed_count": 9,
+  "ttft_p50_ms": 94.56,
+  "tpot_p50_ms": 18.09,
+  "latency_p50_ms": 16020.22,
+  "latency_p95_ms": 46163.33,
+  "total_prompt_tokens": 273198,
+  "total_completion_tokens": 56041,
+  "total_cost_cny": 0.0
+}

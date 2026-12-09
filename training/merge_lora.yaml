@@ -1,0 +1,11 @@
+# Merge QLoRA adapter back into full weights for vLLM private deployment
+# Usage: llamafactory-cli export training/merge_lora.yaml
+
+model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+adapter_name_or_path: outputs/qwen25-7b-fin-qlora
+template: qwen
+finetuning_type: lora
+export_dir: outputs/qwen25-7b-fin-merged
+export_size: 4
+export_device: cpu
+export_legacy_format: false

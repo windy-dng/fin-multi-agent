@@ -1,0 +1,13 @@
+{
+  "label": "base-qwen25-7b",
+  "model": "qwen25-7b-base",
+  "mode": "ON_PREM",
+  "requests": 9,
+  "ttft_p50_ms": 56.78,
+  "tpot_p50_ms": 16.65,
+  "total_p50_ms": 1461.36,
+  "total_p95_ms": 4310.88,
+  "output_tokens": 1151,
+  "estimated_cost_per_1k_req_cny": 0.0,
+  "gpu_vram_used_mb": 21502
+}

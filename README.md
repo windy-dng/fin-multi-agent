@@ -79,6 +79,27 @@ python -m eval.run_eval --live --llm-mode API
 
 ---
 
+## 系统交互与 Langfuse 全链路可观测实录
+
+以下截图与动图均在本地 **Docker PostgreSQL 16 (`pgvector`) + Redis 7 + Langfuse v2 + FastAPI SSE** 真实联调环境下实录（`thread_id: fin-57a96e443971`）：
+
+### 端到端演示动图（SSE 实时轨迹 → HITL 退回补查 → 签批归档 → Langfuse 瀑布流）
+
+![FinSight Multi-Agent Demo Walkthrough](docs/media/finsight_demo_walkthrough.gif)
+
+### 关键节点高清截图
+
+1. **多源并发取数与 HITL 审批挂起（`AsyncPostgresSaver` 持久化断点 + 12 条多源溯源）**
+   ![SSE and HITL Interrupt Pause](docs/media/01_sse_hitl_pause.png)
+
+2. **人工退回补充（`Revise` 补查母公司口径）→ 签批归档（`Approve` 输出带引用报告，`spans=22`）**
+   ![HITL Revise and Approved Final Report](docs/media/02_hitl_revise_approved.png)
+
+3. **Langfuse v2 全链路 Waterfall Trace 与 `hitl_approval` 评分闭环（20 个节点 Span + `ON_PREM`/`postgres` 标签）**
+   ![Langfuse v2 Trace Waterfall and HITL Scores](docs/media/03_langfuse_trace_waterfall.png)
+
+---
+
 ## RTX 4090 (24GB) 单卡私有化实测报告
 
 以下数据均在 **单张 NVIDIA GeForce RTX 4090 (24GB)** 上真实测得（原始 JSON 完整保留在 `eval/results/`）：

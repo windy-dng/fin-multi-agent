@@ -138,6 +138,12 @@ async def _stream_graph_execution(
                     }
                 ),
             }
+            runtime.observability.finish_trace(
+                thread_id,
+                status=values.get("status", "completed"),
+                final_report=final_text,
+                citations_count=len(values.get("citations_map") or {}),
+            )
     finally:
         await redis.release_lock(f"thread:{thread_id}", lock_token)
         runtime.observability.flush()
@@ -167,6 +173,11 @@ async def stream_task(
         user_role=principal.role.value,
         user_query=body.query,
         max_revisions=body.max_revisions,
+    )
+    runtime.observability.start_trace(
+        thread_id,
+        user_id=principal.sub,
+        query=body.query,
     )
     return EventSourceResponse(
         _stream_graph_execution(

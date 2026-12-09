@@ -6,7 +6,7 @@ import logging
 import time
 from collections import defaultdict
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from app.core.config import Settings, get_settings
@@ -46,7 +46,10 @@ class ObservabilityManager:
         self._init_langfuse()
 
     def _init_langfuse(self) -> None:
-        if not (self.settings.langfuse_public_key and self.settings.langfuse_secret_key):
+        if (
+            self.settings.data_backend == "offline"
+            or not (self.settings.langfuse_public_key and self.settings.langfuse_secret_key)
+        ):
             return
         try:
             from langfuse import Langfuse
@@ -64,7 +67,10 @@ class ObservabilityManager:
         self, thread_id: str, user_id: str, tags: list[str] | None = None
     ) -> list[Any]:
         """Return Langfuse CallbackHandler for LangGraph config when enabled."""
-        if not (self.settings.langfuse_public_key and self.settings.langfuse_secret_key):
+        if (
+            self.settings.data_backend == "offline"
+            or not (self.settings.langfuse_public_key and self.settings.langfuse_secret_key)
+        ):
             return []
         try:
             from langfuse.callback import CallbackHandler
@@ -83,6 +89,50 @@ class ObservabilityManager:
             logger.warning("Langfuse CallbackHandler unavailable (%s).", type(exc).__name__)
             return []
 
+    def start_trace(
+        self,
+        thread_id: str,
+        *,
+        user_id: str,
+        query: str,
+        tags: list[str] | None = None,
+    ) -> None:
+        if self._langfuse is None:
+            return
+        try:
+            self._langfuse.trace(
+                id=thread_id,
+                name="fin-multi-agent-due-diligence",
+                session_id=thread_id,
+                user_id=user_id,
+                input={"query": query},
+                tags=tags or [self.settings.llm_mode, self.settings.data_backend],
+            )
+        except Exception as exc:
+            logger.warning("Failed to start Langfuse trace (%s).", type(exc).__name__)
+
+    def finish_trace(
+        self,
+        thread_id: str,
+        *,
+        status: str,
+        final_report: str,
+        citations_count: int,
+    ) -> None:
+        if self._langfuse is None:
+            return
+        try:
+            self._langfuse.trace(
+                id=thread_id,
+                output={
+                    "status": status,
+                    "citations_count": citations_count,
+                    "report_preview": final_report[:1200],
+                },
+            )
+        except Exception as exc:
+            logger.warning("Failed to finalize Langfuse trace (%s).", type(exc).__name__)
+
     def record_span(
         self,
         thread_id: str,
@@ -93,14 +143,29 @@ class ObservabilityManager:
         metadata: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         duration_ms = (time.perf_counter() - start_perf) * 1000
+        end_dt = datetime.now(UTC)
+        start_dt = end_dt - timedelta(milliseconds=max(1.0, duration_ms))
         span = TraceSpan(
             thread_id=thread_id,
             node=node,
             duration_ms=duration_ms,
             status=status,
             metadata=metadata or {},
+            timestamp=end_dt.isoformat(),
         ).to_dict()
         self._spans[thread_id].append(span)
+        if self._langfuse is not None:
+            try:
+                self._langfuse.span(
+                    trace_id=thread_id,
+                    name=node,
+                    start_time=start_dt,
+                    end_time=end_dt,
+                    status_message=status,
+                    metadata=metadata or {},
+                )
+            except Exception as exc:
+                logger.warning("Failed to push Langfuse span (%s).", type(exc).__name__)
         return span
 
     def record_score(

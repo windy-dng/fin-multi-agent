@@ -1,0 +1,23 @@
+{
+  "mode": "live_API",
+  "model": "deepseek-chat",
+  "total_cases": 50,
+  "route_accuracy": 1.0,
+  "compliance_block_rate": 1.0,
+  "hitl_precision": 1.0,
+  "hitl_recall": 0.3667,
+  "tool_selection_f1_avg": 0.784,
+  "sql_ex_pass1": 1.0,
+  "sql_ex_pass3": 1.0,
+  "sql_repaired_count": 3,
+  "decimal_nem_accuracy": 0.475,
+  "numeric_groundedness_rate": 1.0,
+  "fail_closed_count": 22,
+  "ttft_p50_ms": 1852.52,
+  "tpot_p50_ms": 3.69,
+  "latency_p50_ms": 19053.15,
+  "latency_p95_ms": 47732.76,
+  "total_prompt_tokens": 500619,
+  "total_completion_tokens": 158247,
+  "total_cost_cny": 3.90144
+}

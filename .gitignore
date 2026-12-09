@@ -17,6 +17,7 @@ outputs/
 checkpoints/
 eval/results/*.json
 !eval/results/*qwen25*.json
+!eval/results/*api_baseline.json
 !eval/results/qlora_train_summary.json
 eval/results/*.jsonl
 training/data/*.jsonl

@@ -404,16 +404,24 @@ def make_calc_aggregate_node(hub: MCPToolHub, obs: ObservabilityManager):
 
         # Compute YoY revenue growth between 2025 and 2024 FY
         for code, year_map in fy_by_company.items():
-            if 2025 in year_map and 2024 in year_map:
+            if (
+                2025 in year_map
+                and 2024 in year_map
+                and year_map[2025].get("revenue") is not None
+                and year_map[2024].get("revenue") is not None
+            ):
                 job_id = f"rev_yoy_{code}_2025"
                 if job_id not in existing_calc_keys:
                     inputs = {
                         "current": str(year_map[2025]["revenue"]),
                         "previous": str(year_map[2024]["revenue"]),
                     }
-                    res = await hub.call_tool(
-                        "calc_financial_ratio", {"metric": "yoy_growth", "inputs": inputs}
-                    )
+                    try:
+                        res = await hub.call_tool(
+                            "calc_financial_ratio", {"metric": "yoy_growth", "inputs": inputs}
+                        )
+                    except Exception:
+                        continue
                     calc_observations.append(
                         ToolObservation(
                             cite_id=f"CALC-{job_id}",
@@ -431,16 +439,24 @@ def make_calc_aggregate_node(hub: MCPToolHub, obs: ObservabilityManager):
         for row in credit_rows:
             code = str(row.get("stock_code", ""))
             job_id = f"credit_util_{code}"
-            if code in seen_credit or job_id in existing_calc_keys:
+            if (
+                code in seen_credit
+                or job_id in existing_calc_keys
+                or row.get("used_exposure") is None
+                or row.get("approved_limit") is None
+            ):
                 continue
             seen_credit.add(code)
             inputs = {
                 "used_exposure": str(row["used_exposure"]),
                 "approved_limit": str(row["approved_limit"]),
             }
-            res = await hub.call_tool(
-                "calc_financial_ratio", {"metric": "credit_utilization_rate", "inputs": inputs}
-            )
+            try:
+                res = await hub.call_tool(
+                    "calc_financial_ratio", {"metric": "credit_utilization_rate", "inputs": inputs}
+                )
+            except Exception:
+                continue
             calc_observations.append(
                 ToolObservation(
                     cite_id=f"CALC-{job_id}",

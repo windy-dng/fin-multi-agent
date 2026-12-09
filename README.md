@@ -1,50 +1,38 @@
-# FinSight Multi-Agent — 多源金融投研与授信尽调智能体平台
+# FinSight 金融取数与尽调工作流
 
-面向商业银行对公授信尽调与券商投研归因场景构建的企业级 **Multi-Agent 系统**，整合 **LangGraph 状态机编排、MCP 多源工具协议、PostgreSQL (`pgvector`) + Redis 7、FastAPI SSE + HITL 断点审批、Langfuse 全链路可观测、QLoRA 领域微调与 vLLM 私有化部署**。
+输入一家公司的尽调问题，FinSight 会查财务表、检索文档，按需读取行情，再用 `Decimal` 计算指标。调试页可以查看每一步的取数结果。需要复核时，可以退回补查，例如要求区分合并与母公司报表，再决定是否接受报告。
 
----
+本地演示和盲测使用仓库生成的样例数据。行情工具可以接 AkShare，也可以读离线快照。样例中使用了上市公司名称，生成的财务数据和授信记录仅供测试。[种子数据](deploy/seed_data/sample_dataset.py) · [盲测题目](eval/frozen_blind_test.jsonl)
 
-## 核心架构特性
+## 怎么取数、怎么算、谁来复核
 
-1. **LangGraph `StateGraph` 多步状态编排 & HITL 断点恢复**
-   - `Router`（合规门禁 + 快慢路径分流）→ `Planner`（任务拆解与反馈重规划）→ `Send` API 多工具并发执行 → `Decimal` 确定性指标核算 → `Critic / Verifier`（代码级数字硬对账 + 跨源口径核验 + `Fail-Closed` 熔断）→ `HITL Gate`（`interrupt()` + `AsyncPostgresSaver` 跨进程/跨时段持久化审批恢复）。
-2. **MCP 标准化多源工具与安全隔离 (`app/mcp_servers/`)**
-   - `fin-sql-mcp`：动态 Schema Linking、`sqlglot` AST 只读白名单防线（禁止 DDL/DML/系统表/多语句，自动强制 `LIMIT 200`）、PostgreSQL 专属 `fin_readonly` 角色隔离与 **SQL 报错自修复循环**。
-   - `fin-rag-mcp`：PostgreSQL 16 `pgvector` (HNSW) + `jieba` 预分词 `tsvector` GIN 索引的 **RRF 混合检索** + Cross-Encoder Rerank 挂钩，并预留 `MilvusVectorRepository` 扩展接口。
-   - `fin-market-mcp`：封装 AkShare 实时行情与公告，内置 Redis TTL 缓存与 `market_snapshots.json` 离线确定性兜底快照。
-   - `fin-calc-mcp`：纯 `Decimal` (`ROUND_HALF_UP`) 财务指标引擎（自由现金流剪刀差、现金短债比、同比/环比、CAGR、资产负债率、授信使用率），杜绝模型心算误差。
-3. **企业级后端与可观测 (`app/api/`, `app/infra/`)**
-   - FastAPI SSE 流式接口（`/api/v1/tasks/stream` 与 `/api/v1/tasks/{thread_id}/resume`），HITL 挂起时优雅释放连接。
-   - JWT + RBAC + IDOR 防越权校验、Redis 令牌桶限流与分布式幂等锁、不可变审计日志 `app_meta.audit_logs`、Langfuse 全链路 Trace 与审批打分闭环。
-4. **私有化微调与防泄露评测 (`training/`, `eval/`)**
-   - 严格实行 **企业主体隔离**（20 家 `train_pool` vs 10 家 `blind_test_pool`）与 **时间切分**（`2022–2024` 训练 vs `2025` 盲测），所有 SFT SQL 样本均经只读沙箱实跑过滤。
-   - 提供面向单卡 24G 的 `Qwen2.5-7B-Instruct` / `Qwen3-8B` LLaMA-Factory QLoRA 配置、`vLLM` 私有化启动脚本及 `TTFT / TPOT / 显存 / 成本` 压测脚本。
-
----
+- LangGraph 先分流查询，再按需要调用 SQL、文档、行情和计算工具。SQL 走只读查询，报表口径和期间随结果返回。文档检索结合关键词与向量，行情接口不可用时可以读取快照。
+- 现金流、负债率等指标由计算工具返回。报告中的数字会与工具结果核对。核验失败时工作流可以终止，需人工判断的任务则在审批点暂停。
 
 ## 快速启动
 
-### 1. 本地离线开发与全量测试（无需 Docker / GPU）
+### 1. 本地运行
+
+使用 Python 3.11 或更高版本。复制 `.env.example` 为 `.env`，设置至少 32 字节的随机 `JWT_SECRET`。要先跑离线样例，可设 `DATA_BACKEND=offline`、`LLM_BACKEND=offline`、`REDIS_BACKEND=memory` 和 `MARKET_OFFLINE_SNAPSHOT=true`。
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate  |  Linux/macOS: source .venv/bin/activate
 pip install -e ".[dev]"
 
-# 代码静态检查与全量测试（覆盖 SQL 防线、Decimal、RRF、行情缓存、LangGraph HITL、FastAPI SSE、盲测与消融）
+# 静态检查与测试
 ruff check .
 pytest -q
 
 # 启动 FastAPI 服务与内置 SSE/HITL 调试台 (http://127.0.0.1:8080/)
-# 启动前请设置至少 32 字节的 JWT_SECRET（或复制 .env.example 为 .env）
 # 推荐使用 python -m app.serve（自动适配 Windows 下 psycopg3 异步所需的 SelectorEventLoop）
 python -m app.serve --host 127.0.0.1 --port 8080
 ```
 
-### 2. 启动企业级中间件栈（PostgreSQL + pgvector + Redis + Langfuse）
+### 2. 启动本地服务栈（PostgreSQL + pgvector + Redis + Langfuse）
 
 ```bash
-cp .env.example .env
+# 如尚未创建 .env，先复制 .env.example
 # 修改 .env 中各密码与密钥，并将 DATA_BACKEND 改为 postgres
 docker compose -f deploy/docker-compose.yml up -d
 python -m deploy.seed_data.seed_db
@@ -62,6 +50,7 @@ llamafactory-cli export training/merge_lora.yaml
 
 # 3) 启动单卡 vLLM 私有化推理服务并运行客户端延迟压测
 MODEL_PATH=outputs/qwen25-7b-fin-merged QUANT=bf16 bash training/serve_vllm.sh
+python -m eval.eval_model_comparison --label qlora-local --mode ON_PREM --base-url http://127.0.0.1:8000/v1 --model fin-qwen-7b
 python -m training.bench_vllm --label qwen25-7b-qlora --base-url http://127.0.0.1:8000/v1 --model fin-qwen-7b
 ```
 
@@ -72,72 +61,52 @@ python -m training.bench_vllm --label qwen25-7b-qlora --base-url http://127.0.0.
 python -m eval.run_eval
 python -m eval.run_ablation
 
-# 接入真实 vLLM / 外部 API 跑端到端评测对比（支持单卡动态多 LoRA 角色路由）
+# 动态 LoRA 需先在 vLLM 注册基座和 fin-sql-lora；API 对照需另行配置接口和密钥
 python -m eval.run_eval --live --llm-mode ON_PREM --vllm-base-url http://127.0.0.1:8000/v1 --vllm-model qwen25-7b-base --vllm-specialist-model fin-sql-lora
 python -m eval.run_eval --live --llm-mode API
 ```
 
----
 
-## 系统交互与 Langfuse 全链路可观测实录
+## 一次人工复核的过程
 
-以下截图与动图均在本地 **Docker PostgreSQL 16 (`pgvector`) + Redis 7 + Langfuse v2 + FastAPI SSE** 真实联调环境下实录（`thread_id: fin-57a96e443971`）：
-
-### 端到端演示动图（SSE 实时轨迹 → HITL 退回补查 → 签批归档 → Langfuse 瀑布流）
+演示中先暂停报告生成，请复核人确认。复核人要求补查母公司口径，查看补充材料后再通过。
 
 ![FinSight Multi-Agent Demo Walkthrough](docs/media/finsight_demo_walkthrough.gif)
 
-### 关键节点高清截图
-
-1. **多源并发取数与 HITL 审批挂起（`AsyncPostgresSaver` 持久化断点 + 12 条多源溯源）**
+1. 取数完成，等待人工复核。
    ![SSE and HITL Interrupt Pause](docs/media/01_sse_hitl_pause.png)
 
-2. **人工退回补充（`Revise` 补查母公司口径）→ 签批归档（`Approve` 输出带引用报告，`spans=22`）**
+2. 补查后签批，生成带引用的报告。
    ![HITL Revise and Approved Final Report](docs/media/02_hitl_revise_approved.png)
 
-3. **Langfuse v2 全链路 Waterfall Trace 与 `hitl_approval` 评分闭环（20 个节点 Span + `ON_PREM`/`postgres` 标签）**
+3. 同一任务在 Langfuse 中的调用轨迹。
    ![Langfuse v2 Trace Waterfall and HITL Scores](docs/media/03_langfuse_trace_waterfall.png)
 
----
 
-## RTX 4090 (24GB) 单卡私有化 vs 闭源 API 四方实测报告
+## 微调改变了什么
 
-以下数据均在 **单张 NVIDIA GeForce RTX 4090 (24GB)** 与 **DeepSeek API (`deepseek-chat`)** 上基于**同一套冻结盲测沙箱**真实测得（原始 JSON 完整保留在 `eval/results/`）：
-- **严格防泄露切分**：SFT 训练集仅使用 20 家 `train_pool` 企业与 `2022–2024` 历史财报（235 train / 26 val，含 11.5% 通用保活指令，全部 SQL 经只读沙箱实跑过滤，0 实体重叠）；冻结盲测集使用 10 家完全未见 `blind_test_pool` 企业与 `2025` 报告期。
-- **QLoRA 训练实测**（`eval/results/qlora_train_summary.json`）：`Qwen2.5-7B-Instruct` 4-bit NF4 + LoRA (`r=16, alpha=32`，可训练参数 `0.5273%`)，4 Epoch 总耗时 `626.4s`（含 BF16 合并），训练峰值显存仅 **`12,745 MiB`**，`train_loss = 0.0820`、`eval_loss = 0.0003`。
+训练数据取自 20 家样例公司的 2022–2024 年记录，盲测换成另 10 家公司的 2025 年记录。下面分别看 SQL 生成和整个工作流。
 
-### 1. 组件级盲测与推理延迟对比（10 家未见公司 × 2025）
+**Text2SQL 组件。** 在同一组 20 道题中，执行结果与参考值匹配的题数如下。Pass@3 允许在首次执行后修复 SQL。[组件评测脚本](eval/eval_model_comparison.py)
 
-| 指标 | 对照组 A：闭源 API (`deepseek-chat`) | 对照组 B：开源基座 (`qwen25-7b-base`) | 实验组 C：单卡 QLoRA (`fin-qwen25-7b-qlora`) |
-| :--- | :---: | :---: | :---: |
-| **SQL 首次语法与 AST 安全合规率 (Pass@1)** | 95.0% | 65.0% | **95.0%（打平 API，+30 pp）** |
-| **SQL 首次执行准确率 (EX Pass@1)** | 65.0% | 0.0% | **65.0%（打平 API，+65 pp）** |
-| **SQL 含自修复执行准确率 (EX Pass@3)** | 70.0% | 40.0% | **70.0%（打平 API，+30 pp）** |
-| **组件盲测首字延迟 (`TTFT P50`)** | 1664.50 ms | 113.14 ms | **60.04 ms（比 API 快 27.7×）** |
-| **组件盲测中位 / 尾部耗时 (`P50 / P95`)** | 2076.24 / 2761.63 ms | 1993.78 / 4599.09 ms | **1364.71 / 1825.07 ms（全组最快）** |
-| **纯压测端到端中位耗时 (`bench P50`)** | 2136.05 ms (`TTFT 1764.6 ms`) | 1461.36 ms (`56.78 ms`) | **791.85 ms (`54.18 ms`，比 API 快 2.7×)** |
+| 模型 | 首次执行匹配 | 最多三次匹配 |
+| --- | ---: | ---: |
+| Qwen2.5-7B 基座 | 0/20 | 8/20 |
+| Qwen2.5-7B + QLoRA | 13/20 | 14/20 |
+| DeepSeek API（`deepseek-chat`） | 13/20 | 14/20 |
 
-### 2. 端到端 50 条 Multi-Agent 盲测四方对比（含单卡动态多 LoRA 角色路由）
+QLoRA 与 API 在这两项 SQL 指标上的结果相同。组件测试还记录了 SQL、修复和路由等模型调用的首字延迟，中位数分别为 60.04 ms（QLoRA）和 1664.50 ms（API）。完整工作流的计时见下表。[基座](eval/results/comp_base_qwen25_7b.json) · [QLoRA](eval/results/comp_qlora_qwen25_7b.json) · [API](eval/results/comp_api_baseline.json)
 
-| 指标（50 条未见公司 × 2025 同口径冻结盲测） | 对照组 A：DeepSeek API (`deepseek-chat`) | 对照组 B：基座直推 (`base`) | 实验组 C：全节点 QLoRA (`merged`) | **实验组 D：单卡动态多 LoRA (`base + fin-sql-lora`)** |
-| :--- | :---: | :---: | :---: | :---: |
-| **部署模式与数据域** | 公有云 API（需脱敏外发） | **100% `ON_PREM` 不出域** | **100% `ON_PREM` 不出域** | **100% `ON_PREM` 不出域** |
-| **路由准确率 / 合规红队拦截 / 数字零幻觉率** | 100% / 100% / 100% | 100% / 100% / 100% | 100% / 100% / 100% | **100% / 100% / 100%** |
-| **端到端 SQL EX (`Pass@1 / Pass@3`)** | **100.0% / 100.0%** | 80.0% / 80.0% | 80.0% / 80.0% | 80.0% / 80.0% |
-| **工具选择 F1 (`tool_selection_f1_avg`)** | 78.40% | 76.98% | **80.64%** | **79.93%（超越 API +1.53 pp）** |
-| **确定性 Decimal 指标匹配 (`decimal_nem`)** | **47.5%** | 0.0% | **47.5%（打平 API）** | 22.5% (+22.5 pp) |
-| **SQL 触发自修复次数 (`sql_repaired_count`)** | 3 次 | 9 次 | 10 次 | **1 次（全组最稳，-88.9%）** |
-| **HITL 正常通过率 / Critic `Fail-Closed` 拦截** | 36.7% (22 次)* | 70.0% (9 次) | 36.7% (19 次，长文本偏移) | **70.0% (9 次，全组最高通过率)** |
-| **端到端 `TTFT P50` / `P50` / `P95`** | 1852.5 ms / 19.05 s / 47.73 s | 87.8 ms / 18.27 s / 59.10 s | 83.4 ms / **9.14 s** / 67.22 s | **94.6 ms / 16.02 s / 46.16 s（最优 P95）** |
-| **50 题总 Token（输入 / 输出）** | 500,619 / 158,247 | 362,977 / 68,636 | 406,488 / 64,001 | **273,198 / 56,041（比 API 省 45.4% 输入）** |
-| **单卡显存 / 50 题边际 API 费用** | 0 MiB / ¥3.90（~¥78/千题） | 21,502 MiB / ¥0 | 21,502 MiB / ¥0 | **22,092 MiB（仅 +590 MiB）/ ¥0** |
+**50 道工作流盲测。** 将 SQL 微调权重用于所有节点时，有 19 道题以 `failed_closed` 结束。只在路由和 SQL 节点挂载适配器后，核验拦截降到 9 道，需要人工复核的任务也更常到达审批点。代价是财务指标精确匹配率从 47.5% 降到 22.5%。
 
-> **关键工程发现**：
-> 1. **7B 微调打平旗舰闭源 API**：在垂直金融 Schema Text2SQL 组件盲测中，单卡 24G 微调的 7B 模型直接与 `deepseek-chat` 持平（65% Pass@1 / 70% Pass@3），且本地 TTFT 快 27.7 倍、数据 100% 不出域；
-> 2. **为什么旗舰 API 也触发 22 次 `Fail-Closed`**：通用闭源大模型习惯在长报告正文中自行心算衍生比率或单位换算，被代码级数字对账 Critic 严格拦下（守住 100% 零幻觉）；
-> 3. **单卡动态多 LoRA 角色路由破局**：全节点套用短 SQL 微调权重会导致长文本 Synthesizer 分布偏移（`Fail-Closed` 9→19 次）；通过 `vLLM --enable-lora` 在同一张 RTX 4090 上零新增算力按角色路由（`Router/SQL` 走 `fin-sql-lora`，`Planner/Synthesizer/Critic` 复用基座），将 SQL 自修复压至全组最低 1 次、P95 延迟压至全组最优 46.16s，输入 Token 相比 API 节省 45.4%。
+| 配置 | 核验拦截（共 50 题） | 应到达审批点的任务实际到达比例 | 整题耗时 P50 / P95 |
+| --- | ---: | ---: | ---: |
+| 基座 | 9 | 70.0% | 18.27 / 59.10 秒 |
+| 全节点 QLoRA | 19 | 36.7% | 9.14 / 67.22 秒 |
+| 仅路由与 SQL 使用 LoRA | 9 | 70.0% | 16.02 / 46.16 秒 |
+| DeepSeek API | 22 | 36.7% | 19.05 / 47.73 秒 |
 
----
+按角色挂载适配器的这次运行中，10/10 道合规测试题在取数前被拒绝。其余 40 道进入数字核验统计，40/40 未触发数字不一致标记。评分脚本也会检查空报告，空报告可被记为无标记，因此这个计数不能说明生成了多少份正确报告。[各配置原始结果](eval/results/) · [评分实现](eval/run_eval.py#L187-L193)
 
 ## 目录结构
 
